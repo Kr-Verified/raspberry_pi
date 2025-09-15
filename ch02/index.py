@@ -8,7 +8,7 @@ app.secret_key = 'q1w2e3'
 def home():
     return render_template("index.html")
 
-@app.route('/save/<num>')
+@app.route('/save<num>')
 def up(num):
     if "nums" not in session:
         session["nums"] = []
