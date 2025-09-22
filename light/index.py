@@ -1,4 +1,5 @@
 from flask import Flask, request, render_template
+import db_model
 try:
     import RPi.GPIO as GPIO
 except (ModuleNotFoundError, RuntimeError):
@@ -8,6 +9,7 @@ except (ModuleNotFoundError, RuntimeError):
 app = Flask(__name__)
 GPIO.setmode(GPIO.BOARD)
 GPIO.setup(8, GPIO.OUT, initial=GPIO.LOW)
+GPIO.setwarning(False)
 
 @app.route('/')
 def home():
@@ -17,6 +19,7 @@ def home():
 def led_on():
     try:
         GPIO.output(8, GPIO.HIGH)
+        db_model.add_status('on')
         return "ok"
     except:
         return "fail"
@@ -25,6 +28,7 @@ def led_on():
 def led_off():
     try:
         GPIO.output(8, GPIO.LOW)
+        db_model.add_status('off')
         return "ok"
     except:
         return "fail"
