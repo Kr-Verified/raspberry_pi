@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>light</title>
+</head>
+<body>
+    <div id="img-area">
+        <img id="img" src="{{ url_for('light.static', filename='off.png') }}">
+    </div>
+    <div id="btn-area">
+        <button id="on">on</button>
+        <button id="off">off</button>
+    </div>
+    <script src="{{ url_for('light.static', filename='index.js') }}"></script>
+</body>
+</html>
